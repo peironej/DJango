@@ -3,10 +3,11 @@ import json
 from django.db.models import Q
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.shortcuts import render, redirect
-from .forms import MODELOS_POR_MARCA, NOMBRES_POR_MARCA, MonitorForm, EspecificacionesTecnicasForm
+from .forms import MODELOS_POR_MARCA, NOMBRES_POR_MARCA, MonitorForm, EspecificacionesTecnicasForm, UserRegisterForm
 from .models import Marca, Monitor
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect
+
 
 def inicio(request):
     monitores = Monitor.objects.all()
@@ -61,10 +62,11 @@ def buscar_monitor(request):
         )
     return render(request, "instrumentos/buscar_monitor.html", {"resultados": resultados, "query": query})
 
+@login_required
 def comparar_monitores(request):
     monitores = Monitor.objects.all()
-    monitor1_id = request.GET.get("m1")
-    monitor2_id = request.GET.get("m2")
+    monitor1_id = request.GET.get("monitor1")
+    monitor2_id = request.GET.get("monitor2")
     monitor1 = Monitor.objects.filter(id=monitor1_id).first()
     monitor2 = Monitor.objects.filter(id=monitor2_id).first()
     return render(request, "instrumentos/comparar.html", {
@@ -75,17 +77,22 @@ def comparar_monitores(request):
 
 @login_required
 def comprar_monitor(request, monitor_id):
+    if request.user.is_superuser:
+        return redirect("inicio")
     monitor = Monitor.objects.get(id=monitor_id)
     return render(request, "instrumentos/compra_exitosa.html", {"monitor": monitor})
 
 def registro(request):
     if request.method == 'POST':
-        form = UserCreationForm(request.POST)
+        form = UserRegisterForm(request.POST)
         if form.is_valid():
             form.save()
             return redirect('login')
+        else:
+            print(form.errors)
     else:
-        form = UserCreationForm()
+        form = UserRegisterForm()
+
     return render(request, 'instrumentos/registro.html', {'form': form})
 
 @login_required

@@ -1,0 +1,29 @@
+{% extends "instrumentos/base.html" %}
+
+{% block content %}
+<h2>
+    {% if form.instance.pk %}
+        Editar página: {{ form.instance.title }}
+    {% else %}
+        Crear nueva página
+    {% endif %}
+</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.media }}
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-primary">
+        {% if form.instance.pk %}
+            Guardar cambios
+        {% else %}
+            Crear página
+        {% endif %}
+    </button>
+</form>
+
+{% if form.instance.pk %}
+    <a href="{{ form.instance.get_absolute_url }}">Volver a la página</a>
+{% endif %}
+{% endblock %}

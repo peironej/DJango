@@ -1,5 +1,19 @@
 from django import forms
 from .models import Monitor, EspecificacionesTecnicas, Marca, Categoria
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import User
+class UserRegisterForm(UserCreationForm):
+    email = forms.EmailField(required=True)
+    class Meta:
+        model = User
+        fields = ['username', 'email', 'password1', 'password2']
+
+    def save(self, commit=True):
+        user = super().save(commit=False)
+        user.email = self.cleaned_data['email']
+        if commit:
+            user.save()
+        return user
 
 MODELOS_POR_MARCA = {
     'Yamaha': [
@@ -250,3 +264,4 @@ class EspecificacionesTecnicasForm(forms.ModelForm):
         if min_f and max_f and min_f >= max_f:
             raise forms.ValidationError("El rango de frecuencia mínima debe ser menor que la máxima.")
         return cleaned_data
+

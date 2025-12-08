@@ -16,8 +16,11 @@
 <ul>
   {% for monitor in resultados %}
   <li>
-    <strong>{{ monitor.marca.nombre }} {{ monitor.modelo }}</strong>
-    — USD ${{ monitor.precio_usd }}
+    <a href="{% url 'detalle_monitor' monitor.id %}">
+      <strong>{{ monitor.marca.nombre }} {{ monitor.modelo }}</strong>
+      — USD ${{ monitor.precio_usd }}
+    </a>
+
     {% if monitor.nombre %}
     <br>
     <small>Serie: {{ monitor.nombre }}</small>

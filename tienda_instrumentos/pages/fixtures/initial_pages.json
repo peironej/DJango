@@ -1,0 +1,14 @@
+[
+  {
+    "model": "pages.page",
+    "pk": 1,
+    "fields": {
+      "title": "About Me",
+      "subtitle": "Acerca del autor",
+      "content": "<h2>Hola, soy Javier Peirone</h2><p>Soy desarrollador, alumno del curso de Python en Coderhouse.</p>",
+      "cover": "",
+      "published_at": "2025-12-08",
+      "author": null
+    }
+  }
+]

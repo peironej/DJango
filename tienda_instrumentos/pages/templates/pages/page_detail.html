@@ -1,0 +1,13 @@
+{% extends "instrumentos/base.html" %}
+{% block content %}
+<h1>{{ object.title }}</h1>
+<p>{{ object.subtitle }}</p>
+{% if object.cover %}
+  <img src="{{ object.cover.url }}" alt="{{ object.title }}">
+{% endif %}
+<div>{{ object.content|safe }}</div>
+
+{% if user.is_authenticated and not user.is_staff %}
+  <a href="{% url 'comprar_monitor' object.pk %}">Comprar</a> <!-- opcional: enlazar con monitor si aplicas -->
+{% endif %}
+{% endblock %}
